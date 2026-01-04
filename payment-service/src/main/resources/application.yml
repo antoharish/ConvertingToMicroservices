@@ -28,8 +28,6 @@ eureka:
   instance:
     prefer-ip-address: true
 
-#stripe:
- # secretKey:
 
 logging:
   level:
