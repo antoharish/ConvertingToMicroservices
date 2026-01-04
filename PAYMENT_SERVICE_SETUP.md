@@ -9,7 +9,7 @@ The payment service requires a valid Stripe API key to process payments. The cur
 The error `[500] during [POST] to [http://payment-service/api/payments/create]` occurs because:
 
 1. **Missing `quantity` field** - Fixed ✅ (Now added to PaymentRequest DTO)
-2. **Invalid Stripe API Key** - The service is configured with a placeholder key: `sk_test_your_stripe_secret_key_here`
+2. **Invalid Stripe API Key** - The service is configured with a placeholder key: 
 
 ## Solutions
 
@@ -18,12 +18,12 @@ The error `[500] during [POST] to [http://payment-service/api/payments/create]` 
 1. **Get a Stripe Test Key:**
    - Sign up at https://stripe.com (free)
    - Go to Developers → API Keys
-   - Copy your **Test Secret Key** (starts with `sk_test_`)
+   - 
 
 2. **Update `application.yml`:**
    ```yaml
    stripe:
-     secretKey: sk_test_YOUR_ACTUAL_STRIPE_KEY_HERE
+     secretKey:
    ```
 
 3. **Restart payment-service**
