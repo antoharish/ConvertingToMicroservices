@@ -1,0 +1,16 @@
+# Maven build output (ALL microservices)
+**/target/
+
+# Logs
+*.log
+
+# Environment variables
+.env
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+
+# OS files
+.DS_Store
