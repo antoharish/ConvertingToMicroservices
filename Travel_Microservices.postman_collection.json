@@ -1,0 +1,1252 @@
+{
+	"info": {
+		"_postman_id": "travel-microservices-2025",
+		"name": "Travel Management Microservices",
+		"description": "Complete API collection for Travel Management Microservices - All requests go through API Gateway (localhost:8080)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. User Service",
+			"item": [
+				{
+					"name": "1.1 Register User (Customer)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"username\": \"john_doe\",\n  \"email\": \"john.doe@example.com\",\n  \"password\": \"password123\",\n  \"role\": \"CUSTOMER\",\n  \"contactNumber\": \"1234567890\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/register",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "register"]
+						}
+					}
+				},
+				{
+					"name": "1.2 Register Hotel Manager",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"username\": \"hotel_manager\",\n  \"email\": \"manager@hotel.com\",\n  \"password\": \"password123\",\n  \"role\": \"HOTEL_MANAGER\",\n  \"contactNumber\": \"9876543210\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/register/hm",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "register", "hm"]
+						}
+					}
+				},
+				{
+					"name": "1.3 Register Travel Agent",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"username\": \"travel_agent\",\n  \"email\": \"agent@travel.com\",\n  \"password\": \"password123\",\n  \"role\": \"TRAVEL_AGENT\",\n  \"contactNumber\": \"5555555555\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/register/tm",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "register", "tm"]
+						}
+					}
+				},
+				{
+					"name": "1.4 Login User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"username\": \"john.doe@example.com\",\n  \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/login",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "login"]
+						}
+					}
+				},
+				{
+					"name": "1.5 Get All Users",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "http://localhost:8080/api",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api"]
+						}
+					}
+				},
+				{
+					"name": "1.6 Get User by ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "http://localhost:8080/api/:userId",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", ":userId"],
+							"variable": [
+								{
+									"key": "userId",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "1.7 Update User",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"username\": \"john_doe_updated\",\n  \"email\": \"john.doe@example.com\",\n  \"password\": \"password123\",\n  \"role\": \"CUSTOMER\",\n  \"contactNumber\": \"1234567890\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/:userId",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", ":userId"],
+							"variable": [
+								{
+									"key": "userId",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "1.8 Change Password",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"oldPassword\": \"password123\",\n  \"newPassword\": \"newpassword123\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/change-password/:userId",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "change-password", ":userId"],
+							"variable": [
+								{
+									"key": "userId",
+									"value": "1"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "2. Package Service - Hotels",
+			"item": [
+				{
+					"name": "2.1 Create Hotel",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Grand Hotel\",\n  \"location\": \"Paris\",\n  \"roomsAvailable\": 50,\n  \"rating\": 4.5,\n  \"pricePerNight\": 150.0\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/hotels",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["hotels"]
+						}
+					}
+				},
+				{
+					"name": "2.2 Get All Hotels",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "http://localhost:8080/hotels",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["hotels"]
+						}
+					}
+				},
+				{
+					"name": "2.3 Get Hotel by ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "http://localhost:8080/hotels/:hotelId",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["hotels", ":hotelId"],
+							"variable": [
+								{
+									"key": "hotelId",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "2.4 Get Hotels by Location",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "http://localhost:8080/hotels/location/:location",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["hotels", "location", ":location"],
+							"variable": [
+								{
+									"key": "location",
+									"value": "Paris"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "2.5 Update Hotel",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Grand Hotel Updated\",\n  \"location\": \"Paris\",\n  \"roomsAvailable\": 45,\n  \"rating\": 4.7,\n  \"pricePerNight\": 160.0\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/hotels/:hotelId",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["hotels", ":hotelId"],
+							"variable": [
+								{
+									"key": "hotelId",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "2.6 Delete Hotel",
+					"request": {
+						"method": "DELETE",
+						"url": {
+							"raw": "http://localhost:8080/hotels/:hotelId",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["hotels", ":hotelId"],
+							"variable": [
+								{
+									"key": "hotelId",
+									"value": "1"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "3. Package Service - Flights",
+			"item": [
+				{
+					"name": "3.1 Create Flight",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"departureCity\": \"New York\",\n  \"destinationCity\": \"Paris\",\n  \"departureTime\": \"10:00:00\",\n  \"arrivalTime\": \"18:30:00\",\n  \"totalSeats\": 200,\n  \"price\": 500\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/flights",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["flights"]
+						}
+					}
+				},
+				{
+					"name": "3.2 Get All Flights",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "http://localhost:8080/flights",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["flights"]
+						}
+					}
+				},
+				{
+					"name": "3.3 Get Flight by ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "http://localhost:8080/flights/:flightId",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["flights", ":flightId"],
+							"variable": [
+								{
+									"key": "flightId",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "3.4 Search Flights",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "http://localhost:8080/flights/search?departureCity=New York&destinationCity=Paris&departureTime=10:00:00",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["flights", "search"],
+							"query": [
+								{
+									"key": "departureCity",
+									"value": "New York"
+								},
+								{
+									"key": "destinationCity",
+									"value": "Paris"
+								},
+								{
+									"key": "departureTime",
+									"value": "10:00:00"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "3.5 Update Flight",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"departureCity\": \"New York\",\n  \"destinationCity\": \"Paris\",\n  \"departureTime\": \"11:00:00\",\n  \"arrivalTime\": \"19:30:00\",\n  \"totalSeats\": 180,\n  \"price\": 550\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/flights/:flightId",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["flights", ":flightId"],
+							"variable": [
+								{
+									"key": "flightId",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "3.6 Delete Flight",
+					"request": {
+						"method": "DELETE",
+						"url": {
+							"raw": "http://localhost:8080/flights/:flightId",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["flights", ":flightId"],
+							"variable": [
+								{
+									"key": "flightId",
+									"value": "1"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "4. Package Service - Travel Packages",
+			"item": [
+				{
+					"name": "4.1 Create Package",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Paris Adventure\",\n  \"description\": \"Explore the beautiful city of Paris\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/packages",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["packages"]
+						}
+					}
+				},
+				{
+					"name": "4.2 Get All Packages",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "http://localhost:8080/packages",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["packages"]
+						}
+					}
+				},
+				{
+					"name": "4.3 Get Package by ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "http://localhost:8080/packages/:packageId",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["packages", ":packageId"],
+							"variable": [
+								{
+									"key": "packageId",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "4.4 Get Packages by Name",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "http://localhost:8080/packages/name/:name",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["packages", "name", ":name"],
+							"variable": [
+								{
+									"key": "name",
+									"value": "Paris Adventure"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "4.5 Update Package",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Paris Adventure Deluxe\",\n  \"description\": \"Premium Paris experience\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/packages/:packageId",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["packages", ":packageId"],
+							"variable": [
+								{
+									"key": "packageId",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "4.6 Delete Package",
+					"request": {
+						"method": "DELETE",
+						"url": {
+							"raw": "http://localhost:8080/packages/:packageId",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["packages", ":packageId"],
+							"variable": [
+								{
+									"key": "packageId",
+									"value": "1"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "5. Package Service - Itineraries",
+			"item": [
+				{
+					"name": "5.1 Create Itinerary",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"dayNumber\": 1,\n  \"description\": \"Day 1: Arrival and city tour\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/packages/itineraries/package/:travelPackageId",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["packages", "itineraries", "package", ":travelPackageId"],
+							"variable": [
+								{
+									"key": "travelPackageId",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "5.2 Get All Itineraries",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "http://localhost:8080/packages/itineraries",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["packages", "itineraries"]
+						}
+					}
+				},
+				{
+					"name": "5.3 Get Itinerary by ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "http://localhost:8080/packages/itineraries/:itineraryId",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["packages", "itineraries", ":itineraryId"],
+							"variable": [
+								{
+									"key": "itineraryId",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "5.4 Get Itineraries by Package ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "http://localhost:8080/packages/itineraries/package/:travelPackageId",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["packages", "itineraries", "package", ":travelPackageId"],
+							"variable": [
+								{
+									"key": "travelPackageId",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "5.5 Delete Itinerary",
+					"request": {
+						"method": "DELETE",
+						"url": {
+							"raw": "http://localhost:8080/packages/itineraries/:itineraryId",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["packages", "itineraries", ":itineraryId"],
+							"variable": [
+								{
+									"key": "itineraryId",
+									"value": "1"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "6. Booking Service - Hotel Bookings",
+			"item": [
+				{
+					"name": "6.1 Book Hotel",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/hotelBookings?userId=1&email=john.doe@example.com&hotelId=1&bookingDate=2025-12-20&quantity=2",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["hotelBookings"],
+							"query": [
+								{
+									"key": "userId",
+									"value": "1"
+								},
+								{
+									"key": "email",
+									"value": "john.doe@example.com"
+								},
+								{
+									"key": "hotelId",
+									"value": "1"
+								},
+								{
+									"key": "bookingDate",
+									"value": "2025-12-20"
+								},
+								{
+									"key": "quantity",
+									"value": "2"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "6.2 Get All Hotel Bookings",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "http://localhost:8080/hotelBookings",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["hotelBookings"]
+						}
+					}
+				},
+				{
+					"name": "6.3 Get Hotel Booking by ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "http://localhost:8080/hotelBookings/:bookingId",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["hotelBookings", ":bookingId"],
+							"variable": [
+								{
+									"key": "bookingId",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "6.4 Update Hotel Booking",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": 1,\n  \"email\": \"john.doe@example.com\",\n  \"hotelId\": 1,\n  \"bookingDate\": \"2025-12-21\",\n  \"quantity\": 3\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/hotelBookings/:bookingId",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["hotelBookings", ":bookingId"],
+							"variable": [
+								{
+									"key": "bookingId",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "6.5 Delete Hotel Booking",
+					"request": {
+						"method": "DELETE",
+						"url": {
+							"raw": "http://localhost:8080/hotelBookings/:bookingId",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["hotelBookings", ":bookingId"],
+							"variable": [
+								{
+									"key": "bookingId",
+									"value": "1"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "7. Booking Service - Flight Bookings",
+			"item": [
+				{
+					"name": "7.1 Book Flight",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/flightBookings?userId=1&email=john.doe@example.com&flightId=1&flightDate=2025-12-20&quantity=1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["flightBookings"],
+							"query": [
+								{
+									"key": "userId",
+									"value": "1"
+								},
+								{
+									"key": "email",
+									"value": "john.doe@example.com"
+								},
+								{
+									"key": "flightId",
+									"value": "1"
+								},
+								{
+									"key": "flightDate",
+									"value": "2025-12-20"
+								},
+								{
+									"key": "quantity",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "7.2 Get All Flight Bookings",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "http://localhost:8080/flightBookings",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["flightBookings"]
+						}
+					}
+				},
+				{
+					"name": "7.3 Get Flight Booking by ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "http://localhost:8080/flightBookings/:bookingId",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["flightBookings", ":bookingId"],
+							"variable": [
+								{
+									"key": "bookingId",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "7.4 Update Flight Booking",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": 1,\n  \"email\": \"john.doe@example.com\",\n  \"flightId\": 1,\n  \"flightDate\": \"2025-12-21\",\n  \"quantity\": 2\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/flightBookings/:bookingId",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["flightBookings", ":bookingId"],
+							"variable": [
+								{
+									"key": "bookingId",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "7.5 Delete Flight Booking",
+					"request": {
+						"method": "DELETE",
+						"url": {
+							"raw": "http://localhost:8080/flightBookings/:bookingId",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["flightBookings", ":bookingId"],
+							"variable": [
+								{
+									"key": "bookingId",
+									"value": "1"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "8. Booking Service - Package Bookings",
+			"item": [
+				{
+					"name": "8.1 Book Package (Itinerary)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/packageBookings?userId=1&email=john.doe@example.com&itineraryId=1&bookingDate=2025-12-20&quantity=1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["packageBookings"],
+							"query": [
+								{
+									"key": "userId",
+									"value": "1"
+								},
+								{
+									"key": "email",
+									"value": "john.doe@example.com"
+								},
+								{
+									"key": "itineraryId",
+									"value": "1"
+								},
+								{
+									"key": "bookingDate",
+									"value": "2025-12-20"
+								},
+								{
+									"key": "quantity",
+									"value": "1"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "9. Payment Service",
+			"item": [
+				{
+					"name": "9.1 Create Payment",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Hotel Booking Payment\",\n  \"amount\": 30000,\n  \"currency\": \"usd\",\n  \"userId\": 1,\n  \"paymentType\": \"HOTEL_BOOKING\",\n  \"bookingId\": 1,\n  \"quantity\": 2\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/payments/create",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "payments", "create"]
+						}
+					}
+				},
+				{
+					"name": "9.2 Create Payment Session",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Hotel Booking Payment\",\n  \"amount\": 30000,\n  \"currency\": \"usd\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/payments/session?userId=1&bookingId=1&quantity=2&paymentType=HOTEL_BOOKING",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "payments", "session"],
+							"query": [
+								{
+									"key": "userId",
+									"value": "1"
+								},
+								{
+									"key": "bookingId",
+									"value": "1"
+								},
+								{
+									"key": "quantity",
+									"value": "2"
+								},
+								{
+									"key": "paymentType",
+									"value": "HOTEL_BOOKING"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "9.3 Get Payment by Session ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "http://localhost:8080/api/payments/session/:sessionId",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "payments", "session", ":sessionId"],
+							"variable": [
+								{
+									"key": "sessionId",
+									"value": "cs_test_..."
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "10. Review Service",
+			"item": [
+				{
+					"name": "10.1 Add Review",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"hotelId\": 1,\n  \"userId\": 1,\n  \"rating\": 4.5,\n  \"comment\": \"Great hotel with excellent service!\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/review/user/postReview",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "review", "user", "postReview"]
+						}
+					}
+				},
+				{
+					"name": "10.2 Get All Reviews",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "http://localhost:8080/api/review",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "review"]
+						}
+					}
+				},
+				{
+					"name": "10.3 Get Review by ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "http://localhost:8080/api/review/:reviewId",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "review", ":reviewId"],
+							"variable": [
+								{
+									"key": "reviewId",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "10.4 Get Reviews by Hotel ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "http://localhost:8080/api/review/hotel/:hotelId",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "review", "hotel", ":hotelId"],
+							"variable": [
+								{
+									"key": "hotelId",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "10.5 Get Reviews by User ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "http://localhost:8080/api/review/user/:userId",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "review", "user", ":userId"],
+							"variable": [
+								{
+									"key": "userId",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "10.6 Get Reviews with Rating Above",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "http://localhost:8080/api/review/rating/above/:rating",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "review", "rating", "above", ":rating"],
+							"variable": [
+								{
+									"key": "rating",
+									"value": "4.0"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "10.7 Get Average Rating for Hotel",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "http://localhost:8080/api/review/hotel/:hotelId/average-rating",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "review", "hotel", ":hotelId", "average-rating"],
+							"variable": [
+								{
+									"key": "hotelId",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "10.8 Update Review",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"hotelId\": 1,\n  \"userId\": 1,\n  \"rating\": 5.0,\n  \"comment\": \"Updated: Absolutely fantastic experience!\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/review/user/update/:reviewId",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "review", "user", "update", ":reviewId"],
+							"variable": [
+								{
+									"key": "reviewId",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "10.9 Delete Review",
+					"request": {
+						"method": "DELETE",
+						"url": {
+							"raw": "http://localhost:8080/api/review/user/delete/:reviewId",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "review", "user", "delete", ":reviewId"],
+							"variable": [
+								{
+									"key": "reviewId",
+									"value": "1"
+								}
+							]
+						}
+					}
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080"
+		}
+	]
+}
+

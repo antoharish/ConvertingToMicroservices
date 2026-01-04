@@ -1,0 +1,40 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        - id: user-service
+          uri: lb://user-service
+          predicates:
+            - Path=/api/**,/users/**
+        - id: payment-service
+          uri: lb://payment-service
+          predicates:
+            - Path=/api/payments/**
+        - id: review-service
+          uri: lb://review-service
+          predicates:
+            - Path=/api/review/**
+        - id: package-service
+          uri: lb://package-service
+          predicates:
+            - Path=/packages/**,/flights/**,/hotels/**,/hotel-availability/**,/itineraries/**,/activities/**
+        - id: booking-service
+          uri: lb://booking-service
+          predicates:
+            - Path=/flightBookings/**,/hotelBookings/**,/packageBookings/**
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka
+
+
